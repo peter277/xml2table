@@ -30,8 +30,8 @@
         <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
         <versions-maven-plugin.version>2.18.0</versions-maven-plugin.version>
         <markdown-page-generator-plugin.version>2.4.2</markdown-page-generator-plugin.version>
-        <maven-jlink-plugin.version>3.2.0</maven-jlink-plugin.version>
         <jpackage-maven-plugin.version>1.6.6</jpackage-maven-plugin.version>
+        <maven-jlink-plugin.version>3.3.0</maven-jlink-plugin.version>
     </properties>
 
     <profiles>
@@ -187,6 +187,9 @@
                     <stripDebug>true</stripDebug>
                     <noHeaderFiles>true</noHeaderFiles>
                     <noManPages>true</noManPages>
+
+                    <!-- Skip attaching as an artefact -->
+                    <attach>false</attach>
 
                     <!-- Create a launcher -->
                     <!-- <launcher>xml2table=com.github.peter277.xml2table/com.github.peter277.xml2table.Main</launcher> -->
