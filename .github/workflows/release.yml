@@ -53,7 +53,7 @@ jobs:
       
       # STEP 4: Build the project with Maven
       - name: Build with Maven
-        run: mvn -B clean package
+        run: mvn -B clean package -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
       
       # STEP 5: Prepare artifacts for release
       - name: Prepare release artifacts
@@ -81,8 +81,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          # Tag name: use existing tag (v0.1.0) or create timestamped tag (b123-20251213-143022)
-          tag_name: ${{ steps.version.outputs.is_tagged == 'true' && github.ref_name || format('{0}-{1}', steps.version.outputs.version, github.run_id) }}
+          # Tag name: use existing tag (v0.1.0) or create build number tag (b123)
+          tag_name: ${{ steps.version.outputs.is_tagged == 'true' && github.ref_name || steps.version.outputs.version }}
           
           # Release title
           name: ${{ steps.version.outputs.is_tagged == 'true' && format('Release {0}', steps.version.outputs.version) || format('Build {0}', steps.version.outputs.version) }}
