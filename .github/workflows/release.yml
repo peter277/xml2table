@@ -40,7 +40,7 @@ jobs:
           TAG=$(git tag --points-at HEAD | grep '^v' | sort -V | tail -n 1 || true)
           if [[ -n "$TAG" ]]; then
             # Tagged release: extract version from tag (v0.1.0 -> 0.1.0)
-            VERSION="${TAG#v}"
+            VERSION="${TAG}"
             IS_TAGGED=true
           else
             # Build release: use commit count as build number
@@ -60,6 +60,7 @@ jobs:
         shell: bash
         run: |
           VERSION="${{ steps.version.outputs.version }}"
+          VERSION="${VERSION#v}"
           mkdir -p release
           
           # Find Maven-generated zip files
@@ -81,8 +82,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          # Tag name: use existing tag (v0.1.0) or create build number tag (b123)
-          tag_name: ${{ steps.version.outputs.is_tagged == 'true' && github.ref_name || steps.version.outputs.version }}
+          # Tag name: use existing tag (v0.1.0) or created build number tag (b123)
+          tag_name: ${{ steps.version.outputs.version }}
           
           # Release title
           name: ${{ steps.version.outputs.is_tagged == 'true' && format('Release {0}', steps.version.outputs.version) || format('Build {0}', steps.version.outputs.version) }}
