@@ -53,7 +53,7 @@ jobs:
       
       # STEP 4: Build the project with Maven
       - name: Build with Maven
-        run: mvn -B clean package -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
+        run: mvn -B clean package "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn"
       
       # STEP 5: Prepare artifacts for release
       - name: Prepare release artifacts
