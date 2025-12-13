@@ -37,10 +37,10 @@ jobs:
         id: version
         shell: bash
         run: |
-          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+          TAG=$(git tag --points-at HEAD | grep '^v' | sort -V | tail -n 1 || true)
+          if [[ -n "$TAG" ]]; then
             # Tagged release: extract version from tag (v0.1.0 -> 0.1.0)
-            VERSION="${{ github.ref_name }}"
-            VERSION="${VERSION#v}"
+            VERSION="${TAG#v}"
             IS_TAGGED=true
           else
             # Build release: use commit count as build number
