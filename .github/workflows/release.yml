@@ -8,6 +8,10 @@ on:
       - ci/automated-releases
   workflow_dispatch:            # Allow manual triggering from Actions tab
 
+# PERMISSIONS: What this workflow can do
+permissions:
+  contents: write               # Required to create releases and push tags
+
 jobs:
   release:
     runs-on: windows-latest     # Use Windows runner (needed for Windows-specific Maven builds)
@@ -49,7 +53,7 @@ jobs:
       
       # STEP 4: Build the project with Maven
       - name: Build with Maven
-        run: mvn clean package
+        run: mvn -B clean package
       
       # STEP 5: Prepare artifacts for release
       - name: Prepare release artifacts
