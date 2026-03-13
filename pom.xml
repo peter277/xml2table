@@ -23,15 +23,15 @@
         <enforcer.min.jdk.version>11.0.0</enforcer.min.jdk.version>
 
         <!-- Plugin versions -->
-        <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
-        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
-        <maven-dependency-plugin.version>3.8.1</maven-dependency-plugin.version>
-        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
-        <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
-        <versions-maven-plugin.version>2.18.0</versions-maven-plugin.version>
+        <maven-enforcer-plugin.version>3.6.2</maven-enforcer-plugin.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <maven-dependency-plugin.version>3.10.0</maven-dependency-plugin.version>
+        <maven-jar-plugin.version>3.5.0</maven-jar-plugin.version>
+        <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
+        <versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
         <markdown-page-generator-plugin.version>2.4.2</markdown-page-generator-plugin.version>
-        <jpackage-maven-plugin.version>1.6.6</jpackage-maven-plugin.version>
         <maven-jlink-plugin.version>3.3.0</maven-jlink-plugin.version>
+        <jpackage-maven-plugin.version>1.7.4</jpackage-maven-plugin.version>
     </properties>
 
     <profiles>
@@ -305,13 +305,13 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>5.12.2</version>
+            <version>6.0.3</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.woodstox</groupId>
             <artifactId>woodstox-core</artifactId>
-            <version>7.1.0</version>
+            <version>7.1.1</version>
         </dependency>
         <dependency>
             <groupId>info.picocli</groupId>
