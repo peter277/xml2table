@@ -1,2 +1,4 @@
 target/
 nbactions.xml
+.vscode/*
+!.vscode/tasks.json

@@ -1,0 +1,42 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Package",
+            "detail": "Incremental build - compiles changed sources only",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "-B", // Batch mode - suppresses interactive prompts
+                "package",
+                "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn", // Suppress Maven download logs
+                "-Dstyle.color=always" // Enable colored output in terminal
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Rebuild Package",
+            "detail": "Full rebuild - discards previous output before building",
+            "type": "shell",
+            "command": "mvn",
+            "args": [
+                "-B",
+                "clean",
+                "package",
+                "-Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn",
+                "-Dstyle.color=always"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}
